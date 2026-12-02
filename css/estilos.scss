@@ -1,0 +1,209 @@
+/* Declarando variables */
+:root {
+  --azul-oscuro: #001e47;
+  --azul-claro: #daebf2;
+  --desenfoque: rgba(218, 235, 242, 0.8);
+}
+
+/* Declaramos mixin y funciones */
+@mixin fondo-desenfocado($ruta-imagen) {
+  background-image: linear-gradient(tema(desenfoque), tema(desenfoque)), url($ruta-imagen);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+@function tema($nombre) {
+  @return var(--#{$nombre});
+}
+
+@function oscurecerClaro($cant) {
+  @return darken($color: $azulClaro, $amount: $cant);
+}
+
+[data-theme="dark"] {
+  --azul-oscuro: #daebf2;
+  --azul-claro: #001e47;
+  --desenfoque: rgb(0, 30, 71 ,0.8);
+}
+
+$azulOscuro: #001e47;
+$azulClaro: #daebf2;
+$trasicion: all 1s;
+$claro: azul-claro;
+$oscuro: azul-oscuro;
+
+.navbar-brand > img, #iconoFooter {
+  width: 50px;
+  transition: $trasicion;
+}
+
+#iconoFooter2 {
+  width: 80px;
+  margin-bottom: 15px;
+  transition: $trasicion;
+}
+
+.navbar-brand > img:hover, #iconoFooter:hover, #iconoFooter2:hover {
+  transform: rotateZ(20deg) scale(120%);
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: tema($claro);
+  color: tema($oscuro);
+  height: 100vh;
+}
+
+#cabecera {
+  @include fondo-desenfocado('../img/fondo.jpg');
+}
+
+#contenido {
+  padding-top: 10px;
+}
+
+#texto {
+  font-weight: bold;
+  padding-top: 40px;
+}
+
+nav {
+  background-color: tema($claro);
+}
+
+#sobreMi {
+  color: tema($oscuro);
+  margin-top: 50px;
+}
+
+#nombre::after {
+  content: "|";
+  position: relative;
+  bottom: 1px;
+  height: 30px;
+  margin-left: 2px;
+  animation-name: escribir;
+  animation-duration: 1.5s;
+  animation-iteration-count: infinite;
+}
+
+@keyframes escribir {
+  0% { opacity: 1; }
+  25% { opacity: 0; }
+  50% { opacity: 1; }
+  75% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.nav-link {
+  color: tema($oscuro);
+  transition: all 0.6s;
+}
+
+.nav-link:hover {
+  color: tema($oscuro);
+  transform: scale(110%);
+}
+
+#iconoNavBar {
+  color: tema($oscuro);
+}
+
+#doss {
+  background-color: tema($oscuro);
+  color: tema($claro);
+  padding: 20px 50px;
+  margin-top: 30px;
+  padding-bottom: 50px;
+}
+
+.container {
+  padding: 40px;
+}
+
+.accordion-button {
+  background-color: tema($claro);
+  color: tema($oscuro);
+}
+
+.accordion-collapse {
+  background-color: oscurecerClaro(10%);
+  color: $azulOscuro;
+}
+
+.progress {
+  background-color: tema($claro);
+}
+
+.progress-bar {
+  border-radius: 6px;
+  background-color: oscurecerClaro(30%);
+}
+
+#Proyectos {
+  @include fondo-desenfocado('../img/fondoProy.jfif');
+  padding: 60px;
+}
+
+#OnePlate {
+  width: 50%;
+  padding: 10px;
+}
+
+.card {
+  background-color: oscurecerClaro(10%);
+  border: 2px solid tema($oscuro);
+}
+
+.card-text, .card-title, .form-label {
+  color: $azulOscuro;
+}
+
+.carouselLG {
+  height: 350px;
+}
+
+.carouselGL {
+  min-height: 500PX;
+}
+
+.carouselGL:hover, .carouselLG:hover {
+  background-color: oscurecerClaro(15%);
+}
+
+.modal-content {
+  background-color: tema($claro);
+  color: tema($oscuro);
+}
+
+.modal-footer > a, .modal-header > .btn-close {
+  color: tema($oscuro);
+}
+
+.control {
+  background-color: darken($color: $azulOscuro, $amount: 10%);
+  padding: 10px 10px 5px 10px;
+  border-radius: 100%;
+}
+
+input {
+  background-color: tema($claro);
+}
+
+#pie {
+  background-color: $azulOscuro;
+  color: $azulClaro;
+  padding: 30px;
+  border-top: 2px solid $azulClaro;
+}
+
+ul {
+  list-style: none;
+}
+
+.redes {
+  text-decoration: none;
+  color: $azulClaro;
+}
